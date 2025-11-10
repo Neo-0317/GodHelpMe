@@ -2,24 +2,23 @@
 //  ContentView.swift
 //  GodHelpMe
 //
-//  Created by 任萌 on 2025/11/4.
+//  Created by 任萌 on 2025/10/21.
 //
 
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("aaaaaaaaaaaa")
+        ZStack{
+            Color(.black).edgesIgnoringSafeArea(.all)
+            VStack {
+                Image("woodfish")
+            }
+            .padding()
         }
-        .padding()
+     
     }
 }
-
-
 
 #Preview {
     ContentView()
