@@ -8,14 +8,48 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @State var gameType :String = "开心值"
+    @State var totalNumber :Int = 10086
+    @State var number:Int = 1
+    @State var isTap:Bool = false
+    
     var body: some View {
-        ZStack{
-            Color(.black).edgesIgnoringSafeArea(.all)
-            VStack {
-                Image("woodfish")
+        NavigationStack{
+            
+            ZStack{
+                Color(.black).edgesIgnoringSafeArea(.all)
+                
+                
+                VStack {
+                    
+                    if isTap{
+                        
+                        Text(gameType + "+" + String(number))
+                    }
+                    
+                    
+                    Image("woodfish")
+                        .scaleEffect(isTap ? 0.88 :1.0)
+                        .onTapGesture {
+                            totalNumber += number
+                            
+                            if !isTap{
+                                self.isTap.toggle()
+                                DispatchQueue.main.asyncAfter(deadline:
+                                        .now()+0.1){
+                                            self.isTap.toggle()
+                                        }
+                            }
+                        }
+                }
+                .padding()
+                .navigationTitle(gameType+"："+String(totalNumber))
+                .preferredColorScheme(.dark)
             }
-            .padding()
+            
         }
+        
      
     }
 }
@@ -23,3 +57,4 @@ struct ContentView: View {
 #Preview {
     ContentView()
 }
+    
