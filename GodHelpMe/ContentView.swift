@@ -34,6 +34,8 @@ struct ContentView: View {
                         .onTapGesture {
                             totalNumber += number
                             
+                            playAudio(forResource: "1", ofType: "mp3")
+                            
                             if !isTap{
                                 self.isTap.toggle()
                                 DispatchQueue.main.asyncAfter(deadline:
