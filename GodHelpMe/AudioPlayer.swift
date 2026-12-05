@@ -7,15 +7,19 @@
 
 import AVFoundation
 import Foundation
-import SwiftUI
+
 var soundPlayer: AVAudioPlayer?
+
 func playAudio(forResource: String, ofType: String) {
-    let path = Bundle.main.path(forResource: forResource, ofType: ofType)!
+    guard let path = Bundle.main.path(forResource: forResource, ofType: ofType) else {
+        print("音频文件未找到: \(forResource).\(ofType)")
+        return
+    }
     let url = URL(fileURLWithPath: path)
     do {
         soundPlayer = try AVAudioPlayer(contentsOf: url)
         soundPlayer?.play()
     } catch {
-        print("音频文件出现问题")
+        print("音频文件出现问题: \(error.localizedDescription)")
     }
 }
